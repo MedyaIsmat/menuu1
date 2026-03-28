@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لونا | المطعم الفاخر</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Floating Action Buttons -->
+<div class="fab-container">
+  <button class="fab fab-cart" id="fabCart">
+    <i class="fas fa-shopping-basket"></i>
+    <span class="cart-badge" id="cartBadge">0</span>
+  </button>
+  <button class="fab fab-theme" id="fabTheme">
+    <i class="fas fa-moon"></i>
+  </button>
+  <button class="fab fab-scroll" id="fabScroll">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-receipt"></i> <span data-ar="طلباتك" data-en="Your Order" data-ku="داواکاریەکانت">طلباتك</span></h3>
+    <button class="close-cart" onclick="closeCart()">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <i class="fas fa-shopping-basket"></i>
+      <p data-ar="لا توجد طلبات بعد" data-en="No orders yet" data-ku="هیچ داواکارییەک نییە">لا توجد طلبات بعد</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span data-ar="المجموع" data-en="Subtotal" data-ku="کۆ">المجموع</span>
+        <span class="total-amount" id="cartSubtotal">0 IQD</span>
+      </div>
+      <div class="summary-row">
+        <span data-ar="الضريبة 5%" data-en="Tax 5%" data-ku="باج 5%">الضريبة 5%</span>
+        <span class="tax-amount" id="cartTax">0 IQD</span>
+      </div>
+      <div class="summary-row total">
+        <span data-ar="الإجمالي" data-en="Total" data-ku="کۆی گشتی">الإجمالي</span>
+        <span class="grand-total" id="cartTotal">0 IQD</span>
+      </div>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">
+      <i class="fas fa-paper-plane"></i>
+      <span data-ar="تأكيد الطلب" data-en="Confirm Order" data-ku="دڵنیاکردنەوەی داواکاری">تأكيد الطلب</span>
+    </button>
+  </div>
+</div>
+
+<header>
+  <div class="header-top">
+    <div class="logo-container">
+      <div class="logo">
+        <i class="fas fa-utensils"></i>
+        <span>LUNA</span>
+      </div>
+      <p class="tagline" data-ar="نكهات تجمع الشرق والغرب" data-en="Where East Meets West" data-ku="تامەکان کە ڕۆژھەڵات و ڕۆژاوا یەکدەگرنەوە">نكهات تجمع الشرق والغرب</p>
+    </div>
+    
+    <div class="header-controls">
+      <div class="language-selector">
+        <button class="lang-btn active" data-lang="ar">العربية</button>
+        <button class="lang-btn" data-lang="ku">کوردی</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+      <div class="header-contact">
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <span>0770 123 4567</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <span data-ar="١٠ ص - ١٢ م" data-en="10AM - 12AM" data-ku="١٠ ئێ - ١٢ ئێ">١٠ ص - ١٢ م</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Category Navigation -->
+  <nav class="category-nav">
+    <div class="nav-container">
+      <a href="#starters" class="nav-item active" data-category="starters">
+        <i class="fas fa-seedling"></i>
+        <span data-ar="المقبلات" data-en="Starters" data-ku="دەستپێک">المقبلات</span>
+      </a>
+      <a href="#main" class="nav-item" data-category="main">
+        <i class="fas fa-drumstick-bite"></i>
+        <span data-ar="الوجبات الرئيسية" data-en="Main Dishes" data-ku="خواردنی سەرەکی">الوجبات الرئيسية</span>
+      </a>
+      <a href="#grill" class="nav-item" data-category="grill">
+        <i class="fas fa-fire"></i>
+        <span data-ar="المشويات" data-en="Grill" data-ku="برژاو">المشويات</span>
+      </a>
+      <a href="#sandwiches" class="nav-item" data-category="sandwiches">
+        <i class="fas fa-hamburger"></i>
+        <span data-ar="السندويشات" data-en="Sandwiches" data-ku="ساندویچ">السندويشات</span>
+      </a>
+      <a href="#pizza" class="nav-item" data-category="pizza">
+        <i class="fas fa-pizza-slice"></i>
+        <span data-ar="البيتزا" data-en="Pizza" data-ku="پیتزا">البيتزا</span>
+      </a>
+      <a href="#desserts" class="nav-item" data-category="desserts">
+        <i class="fas fa-ice-cream"></i>
+        <span data-ar="الحلويات" data-en="Desserts" data-ku="شیرینی">الحلويات</span>
+      </a>
+      <a href="#drinks" class="nav-item" data-category="drinks">
+        <i class="fas fa-glass-whiskey"></i>
+        <span data-ar="المشروبات" data-en="Drinks" data-ku="خواردنەوە">المشروبات</span>
+      </a>
+      <a href="#coffee" class="nav-item" data-category="coffee">
+        <i class="fas fa-coffee"></i>
+        <span data-ar="المشروبات الساخنة" data-en="Hot Drinks" data-ku="خواردنەوەی گەرم">المشروبات الساخنة</span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 data-ar="مطعم لونا الفاخر" data-en="Luna Premium Restaurant" data-ku="رێستۆرانی پرێمیەمی لونا">مطعم لونا الفاخر</h1>
+      <p class="hero-subtitle" data-ar="تجربة طعم لا تُنسى مع أطباق عالمية ومحلية" data-en="An unforgettable taste experience with global and local dishes" data-ku="ئەزموونی تامێکی لەبیرنەکراو لەگەڵ خواردنی جیهانی و ناوخۆیی">تجربة طعم لا تُنسى مع أطباق عالمية ومحلية</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">50+</span>
+          <span class="stat-label" data-ar="صنف مميز" data-en="Unique Dishes" data-ku="خواردنی تایبەت">صنف مميز</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">15</span>
+          <span class="stat-label" data-ar="سنة خبرة" data-en="Years Experience" data-ku="ساڵی ئەزموون">سنة خبرة</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label" data-ar="رضا العملاء" data-en="Customer Satisfaction" data-ku="ڕازیبوونی کڕیار">رضا العملاء</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Restaurant Interior">
+    </div>
+  </section>
+
+  <!-- Menu Sections -->
+  <section class="menu-container">
+    
+    <!-- Starters Section -->
+    <section class="menu-section" id="starters">
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fas fa-seedling"></i>
+          <h2 data-ar="المقبلات" data-en="Starters" data-ku="دەستپێک">المقبلات</h2>
+        </div>
+        <p class="section-description" data-ar="ابدأ وجبتك بأطباقنا الخفيفة الشهية" data-en="Start your meal with our delicious light dishes" data-ku="خواردنەکەت دەستپێبکە لەگەڵ خواردنی سووک و بەتامەکانی ئێمە">ابدأ وجبتك بأطباقنا الخفيفة الشهية</p>
+      </div>
+      
+      <div class="menu-grid">
+        <!-- Item 1 -->
+        <div class="menu-item" data-category="starters" data-tags="vegetarian">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Vegetable Soup">
+            <div class="item-badge">🌟 <span data-ar="الأكثر طلباً" data-en="Popular" data-ku="باوترین">الأكثر طلباً</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="شوربة الخضار" data-en="Vegetable Soup" data-ku="شۆربای سەوزە">شوربة الخضار</h3>
+              <span class="item-price">3,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="شوربة خضار طازجة مع أعشاب وتوابل خاصة" data-en="Fresh vegetable soup with special herbs and spices" data-ku="شۆربای سەوزەی تازە لەگەڵ گیاکان و بەهاراتی تایبەت">شوربة خضار طازجة مع أعشاب وتوابل خاصة</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag vegetarian" data-ar="نباتي" data-en="Vegetarian" data-ku="گیانەوەر">نباتي</span>
+                <span class="tag healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(1)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 2 -->
+        <div class="menu-item" data-category="starters">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Garlic Bread">
+            <div class="item-badge new" data-ar="جديد" data-en="New" data-ku="نوێ">جديد</div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="خبز الثوم" data-en="Garlic Bread" data-ku="نانێک سیر">خبز الثوم</h3>
+              <span class="item-price">2,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="خبز طازج بالثوم والأعشاب مع جبنة موزاريلا" data-en="Fresh bread with garlic, herbs, and mozzarella cheese" data-ku="نانێک تازە لەگەڵ سیر، گیاکان، و پەنیری موزارێلا">خبز طازج بالثوم والأعشاب مع جبنة موزاريلا</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag hot" data-ar="ساخن" data-en="Hot" data-ku="گەرم">ساخن</span>
+                <span class="tag cheesy" data-ar="جبن" data-en="Cheesy" data-ku="پەنیر">جبن</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(2)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 3 -->
+        <div class="menu-item" data-category="starters">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1608039630753-7cbd5adc0e8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Salad">
+            <div class="item-badge">🔥 <span data-ar="حار" data-en="Spicy" data-ku="تێکەر">حار</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="سلطة لونا الخاصة" data-en="Luna Special Salad" data-ku="سەلاطەی تایبەتی لونا">سلطة لونا الخاصة</h3>
+              <span class="item-price">4,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="خليط من الخضار الطازجة مع صلصة خاصة" data-en="Mix of fresh vegetables with special sauce" data-ku="تێکەڵەیەک لە سەوزەی تازە لەگەڵ سۆسی تایبەت">خليط من الخضار الطازجة مع صلصة خاصة</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag vegetarian" data-ar="نباتي" data-en="Vegetarian" data-ku="گیانەوەر">نباتي</span>
+                <span class="tag spicy" data-ar="حار" data-en="Spicy" data-ku="تێکەر">حار</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(3)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+   <!-- Main Dishes Section -->
+<section class="menu-section" id="main">
+    <div class="section-header">
+      <div class="section-title">
+        <i class="fas fa-drumstick-bite"></i>
+        <h2 data-ar="الوجبات الرئيسية" data-en="Main Dishes" data-ku="خواردنی سەرەکی">الوجبات الرئيسية</h2>
+      </div>
+      <p class="section-description" data-ar="أطباق رئيسية تعكس مهارة طهاتنا" data-en="Main dishes reflecting our chefs' skills" data-ku="خواردنی سەرەکی ئەو کارامەییە دەردەخەن کە چێشتکەرەکانمان هەیە">أطباق رئيسية تعكس مهارة طهاتنا</p>
+    </div>
+    
+    <div class="menu-grid">
+      <!-- Item 4 -->
+      <div class="menu-item featured" data-category="main">
+        <div class="item-image">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Grilled Chicken">
+          <div class="item-badge chef" data-ar="اختيار الشيف" data-en="Chef's Choice" data-ku="هەڵبژاردنی چێشتکەر">اختيار الشيف</div>
+        </div>
+        <div class="item-content">
+          <div class="item-header">
+            <h3 data-ar="دجاج مشوي" data-en="Grilled Chicken" data-ku="مریشکی برژاو">دجاج مشوي</h3>
+            <span class="item-price">9,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+          </div>
+          <p class="item-description" data-ar="دجاج مشوي مع أرز بسمتي وخضار مشكلة" data-en="Grilled chicken with basmati rice and mixed vegetables" data-ku="مریشکی برژاو لەگەڵ برنجی بەسماتی و سەوزەی تێکەڵ">دجاج مشوي مع أرز بسمتي وخضار مشكلة</p>
+          <div class="item-footer">
+            <div class="item-tags">
+              <span class="tag grilled" data-ar="مشوي" data-en="Grilled" data-ku="برژاو">مشوي</span>
+              <span class="tag healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</span>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(4)">
+              <i class="fas fa-plus"></i>
+              <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 5 - CORRECTED IMAGE -->
+      <div class="menu-item" data-category="main">
+        <div class="item-image">
+          <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Steak">
+          <div class="item-badge premium" data-ar="بريميوم" data-en="Premium" data-ku="بريميوم">بريميوم</div>
+        </div>
+        <div class="item-content">
+          <div class="item-header">
+            <h3 data-ar="ستيك لحم" data-en="Beef Steak" data-ku="ستێیکی گۆشت">ستيك لحم</h3>
+            <span class="item-price">12,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+          </div>
+          <p class="item-description" data-ar="ستيك لحم بقري مع صلصة الفلفل الأسود وبطاطس" data-en="Beef steak with black pepper sauce and potatoes" data-ku="ستێیکی گۆشتی مانگا لەگەڵ سۆسی بیبەری ڕەش و پتاتە">ستيك لحم بقري مع صلصة الفلفل الأسود وبطاطس</p>
+          <div class="item-footer">
+            <div class="item-tags">
+              <span class="tag premium" data-ar="ممتاز" data-en="Premium" data-ku="نایاب">ممتاز</span>
+              <span class="tag grilled" data-ar="مشوي" data-en="Grilled" data-ku="برژاو">مشوي</span>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(5)">
+              <i class="fas fa-plus"></i>
+              <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 6 -->
+      <div class="menu-item" data-category="main">
+        <div class="item-image">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fish">
+          <div class="item-badge healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</div>
+        </div>
+        <div class="item-content">
+          <div class="item-header">
+            <h3 data-ar="سمك مشوي" data-en="Grilled Fish" data-ku="ماسی برژاو">سمك مشوي</h3>
+            <span class="item-price">8,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+          </div>
+          <p class="item-description" data-ar="سمك مشوي مع صلصة الليمون والأعشاب" data-en="Grilled fish with lemon sauce and herbs" data-ku="ماسی برژاو لەگەڵ سۆسی لیمۆ و گیاکان">سمك مشوي مع صلصة الليمون والأعشاب</p>
+          <div class="item-footer">
+            <div class="item-tags">
+              <span class="tag healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</span>
+              <span class="tag grilled" data-ar="مشوي" data-en="Grilled" data-ku="برژاو">مشوي</span>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(6)">
+              <i class="fas fa-plus"></i>
+              <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+    
+    <!-- Grill Section -->
+    <section class="menu-section" id="grill">
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fas fa-fire"></i>
+          <h2 data-ar="المشويات" data-en="Grill" data-ku="برژاو">المشويات</h2>
+        </div>
+        <p class="section-description" data-ar="مشويات طازجة على الفحم" data-en="Fresh grill on charcoal" data-ku="برژاوی تازە لەسەر دار">مشويات طازجة على الفحم</p>
+      </div>
+      
+      <div class="menu-grid">
+        <!-- Item 7 -->
+        <div class="menu-item" data-category="grill">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kebab">
+            <div class="item-badge">🔥 <span data-ar="حار" data-en="Spicy" data-ku="تێکەر">حار</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="كباب لحم" data-en="Beef Kebab" data-ku="کەبابی گۆشت">كباب لحم</h3>
+              <span class="item-price">7,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="كباب لحم ضأن مع خبز عربي وصلصة خاصة" data-en="Lamb kebab with Arabic bread and special sauce" data-ku="کەبابی گۆشتی مەڕ لەگەڵ نانی عەرەبی و سۆسی تایبەت">كباب لحم ضأن مع خبز عربي وصلصة خاصة</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag spicy" data-ar="حار" data-en="Spicy" data-ku="تێکەر">حار</span>
+                <span class="tag grilled" data-ar="مشوي" data-en="Grilled" data-ku="برژاو">مشوي</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(7)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 8 -->
+        <div class="menu-item" data-category="grill">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Shish Tawook">
+            <div class="item-badge">🌟 <span data-ar="الأكثر طلباً" data-en="Popular" data-ku="باوترین">الأكثر طلباً</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="شيش طاووق" data-en="Chicken Shish" data-ku="شیش طاووق">شيش طاووق</h3>
+              <span class="item-price">6,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="دجاج مشوي مع صلصة الثوم والخبز" data-en="Grilled chicken with garlic sauce and bread" data-ku="مریشکی برژاو لەگەڵ سۆسی سیر و نان">دجاج مشوي مع صلصة الثوم والخبز</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag grilled" data-ar="مشوي" data-en="Grilled" data-ku="برژاو">مشوي</span>
+                <span class="tag spicy" data-ar="حار" data-en="Spicy" data-ku="تێکەر">حار</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(8)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 8a - Additional Grill Item -->
+        <div class="menu-item" data-category="grill">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mixed Grill">
+            <div class="item-badge new" data-ar="جديد" data-en="New" data-ku="نوێ">جديد</div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="مشويات مشكلة" data-en="Mixed Grill" data-ku="برژاوی تێکەڵ">مشويات مشكلة</h3>
+              <span class="item-price">10,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="مزيج من الكباب والطاووق والشيش طاووق" data-en="Mix of kebab, tawook, and shish tawook" data-ku="تێکەڵەی کەباب، تاوق، و شیش طاووق">مزيج من الكباب والطاووق والشيش طاووق</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag grilled" data-ar="مشوي" data-en="Grilled" data-ku="برژاو">مشوي</span>
+                <span class="tag premium" data-ar="ممتاز" data-en="Premium" data-ku="نایاب">ممتاز</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(23)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Sandwiches Section -->
+    <section class="menu-section" id="sandwiches">
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fas fa-hamburger"></i>
+          <h2 data-ar="السندويشات" data-en="Sandwiches" data-ku="ساندویچ">السندويشات</h2>
+        </div>
+        <p class="section-description" data-ar="سندويشات سريعة وشهية" data-en="Quick and delicious sandwiches" data-ku="ساندویچی خێرا و بەتام">سندويشات سريعة وشهية</p>
+      </div>
+      
+      <div class="menu-grid">
+        <!-- Item 9 -->
+        <div class="menu-item" data-category="sandwiches">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Burger">
+            <div class="item-badge new" data-ar="جديد" data-en="New" data-ku="نوێ">جديد</div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="برغر لونا" data-en="Luna Burger" data-ku="بەرگەری لونا">برغر لونا</h3>
+              <span class="item-price">6,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="برغر لحم مع جبنة وخضار وصلصة خاصة" data-en="Beef burger with cheese, vegetables, and special sauce" data-ku="بەرگەری گۆشت لەگەڵ پەنیر، سەوزە، و سۆسی تایبەت">برغر لحم مع جبنة وخضار وصلصة خاصة</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag quick" data-ar="سريع" data-en="Quick" data-ku="خێرا">سريع</span>
+                <span class="tag cheesy" data-ar="جبن" data-en="Cheesy" data-ku="پەنیر">جبن</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(9)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 10 -->
+        <div class="menu-item" data-category="sandwiches">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Shawarma">
+            <div class="item-badge">🌟 <span data-ar="الأكثر طلباً" data-en="Popular" data-ku="باوترین">الأكثر طلباً</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="شاورما دجاج" data-en="Chicken Shawarma" data-ku="شاوەرمای مریشک">شاورما دجاج</h3>
+              <span class="item-price">4,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="شاورما دجاج مع ثوم ومخلل وصلصة الطحينة" data-en="Chicken shawarma with garlic, pickles, and tahini sauce" data-ku="شاوەرمای مریشک لەگەڵ سیر، ترشی، و سۆسی تەحینە">شاورما دجاج مع ثوم ومخلل وصلصة الطحينة</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag spicy" data-ar="حار" data-en="Spicy" data-ku="تێکەر">حار</span>
+                <span class="tag quick" data-ar="سريع" data-en="Quick" data-ku="خێرا">سريع</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(10)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 10a - Additional Sandwich -->
+        <div class="menu-item" data-category="sandwiches">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Falafel Sandwich">
+            <div class="item-badge healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="سندويش فلافل" data-en="Falafel Sandwich" data-ku="ساندویچی فەلافڵ">سندويش فلافل</h3>
+              <span class="item-price">3,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="فلافل مع طحينة وخضار في خبز عربي" data-en="Falafel with tahini and vegetables in Arabic bread" data-ku="فەلافڵ لەگەڵ تەحینە و سەوزە لە نانی عەرەبیدا">فلافل مع طحينة وخضار في خبز عربي</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag vegetarian" data-ar="نباتي" data-en="Vegetarian" data-ku="گیانەوەر">نباتي</span>
+                <span class="tag healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(24)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Pizza Section -->
+    <section class="menu-section" id="pizza">
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fas fa-pizza-slice"></i>
+          <h2 data-ar="البيتزا" data-en="Pizza" data-ku="پیتزا">البيتزا</h2>
+        </div>
+        <p class="section-description" data-ar="بيتزا إيطالية بأفضل المكونات" data-en="Italian pizza with the finest ingredients" data-ku="پیتزای ئیتالی بە باشترین پێکهاتەکان">بيتزا إيطالية بأفضل المكونات</p>
+      </div>
+      
+      <div class="menu-grid">
+        <!-- Item 11 -->
+        <div class="menu-item" data-category="pizza">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Margherita Pizza">
+            <div class="item-badge">🍕 <span data-ar="إيطالية" data-en="Italian" data-ku="ئیتالی">إيطالية</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="بيتزا مارغريتا" data-en="Margherita Pizza" data-ku="پیتزای مارگیریتا">بيتزا مارغريتا</h3>
+              <span class="item-price">8,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="بيتزا مع صلصة طماطم وجبنة موزاريلا وأوراق ريحان" data-en="Pizza with tomato sauce, mozzarella cheese, and basil leaves" data-ku="پیتزا لەگەڵ سۆسی تەماتە، پەنیری موزارێلا، و گەڵای ڕەیحان">بيتزا مع صلصة طماطم وجبنة موزاريلا وأوراق ريحان</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag vegetarian" data-ar="نباتي" data-en="Vegetarian" data-ku="گیانەوەر">نباتي</span>
+                <span class="tag cheesy" data-ar="جبن" data-en="Cheesy" data-ku="پەنیر">جبن</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(11)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 12 -->
+        <div class="menu-item" data-category="pizza">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pepperoni Pizza">
+            <div class="item-badge">🔥 <span data-ar="حار" data-en="Spicy" data-ku="تێکەر">حار</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="بيتزا بيبروني" data-en="Pepperoni Pizza" data-ku="پیتزای بیبەرۆنی">بيتزا بيبروني</h3>
+              <span class="item-price">9,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="بيتزا مع بيبروني وجبنة وفلفل حار" data-en="Pizza with pepperoni, cheese, and hot peppers" data-ku="پیتزا لەگەڵ بیبەرۆنی، پەنیر، و بیبەری گەرم">بيتزا مع بيبروني وجبنة وفلفل حار</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag spicy" data-ar="حار" data-en="Spicy" data-ku="تێکەر">حار</span>
+                <span class="tag meaty" data-ar="لحم" data-en="Meaty" data-ku="گۆشت">لحم</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(12)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 12a - Additional Pizza -->
+        <div class="menu-item" data-category="pizza">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Vegetable Pizza">
+            <div class="item-badge healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="بيتزا الخضار" data-en="Vegetable Pizza" data-ku="پیتزای سەوزە">بيتزا الخضار</h3>
+              <span class="item-price">8,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="بيتزا مع خضار طازجة وجبنة موزاريلا" data-en="Pizza with fresh vegetables and mozzarella cheese" data-ku="پیتزا لەگەڵ سەوزەی تازە و پەنیری موزارێلا">بيتزا مع خضار طازجة وجبنة موزاريلا</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag vegetarian" data-ar="نباتي" data-en="Vegetarian" data-ku="گیانەوەر">نباتي</span>
+                <span class="tag healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(25)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Desserts Section -->
+    <section class="menu-section" id="desserts">
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fas fa-ice-cream"></i>
+          <h2 data-ar="الحلويات" data-en="Desserts" data-ku="شیرینی">الحلويات</h2>
+        </div>
+        <p class="section-description" data-ar="أشهى الحلويات لتكملة وجبتك" data-en="Delicious desserts to complete your meal" data-ku="شیرینی بەتام بۆ تەواوکردنی خواردنەکەت">أشهى الحلويات لتكملة وجبتك</p>
+      </div>
+      
+      <div class="menu-grid">
+        <!-- Item 13 -->
+        <div class="menu-item" data-category="desserts">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chocolate Cake">
+            <div class="item-badge">🍫 <span data-ar="شوكولاتة" data-en="Chocolate" data-ku="شوکولات">شوكولاتة</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="كيك شوكولاتة" data-en="Chocolate Cake" data-ku="كێکی شوکولات">كيك شوكولاتة</h3>
+              <span class="item-price">4,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="كيك شوكولاتة طري مع طبقة غنية من الكريمة" data-en="Soft chocolate cake with rich cream layer" data-ku="كێکی شوکولاتەی نەرم لەگەڵ چەرمێکی دەوڵەمەند">كيك شوكولاتة طري مع طبقة غنية من الكريمة</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag sweet" data-ar="حلو" data-en="Sweet" data-ku="شیرین">حلو</span>
+                <span class="tag chocolate" data-ar="شوكولاتة" data-en="Chocolate" data-ku="شوکولات">شوكولاتة</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(13)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 14 -->
+        <div class="menu-item" data-category="desserts">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tiramisu">
+            <div class="item-badge premium" data-ar="بريميوم" data-en="Premium" data-ku="نایاب">بريميوم</div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="تيراميسو" data-en="Tiramisu" data-ku="تیرامیسو">تيراميسو</h3>
+              <span class="item-price">5,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="تيراميسو إيطالي مع قهوة ومسحوق كاكاو" data-en="Italian tiramisu with coffee and cocoa powder" data-ku="تیرامیسوی ئیتالی لەگەڵ قاوە و تۆزی کاکاو">تيراميسو إيطالي مع قهوة ومسحوق كاكاو</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag premium" data-ar="ممتاز" data-en="Premium" data-ku="نایاب">ممتاز</span>
+                <span class="tag coffee" data-ar="قهوة" data-en="Coffee" data-ku="قاوە">قهوة</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(14)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 15 -->
+        <div class="menu-item" data-category="desserts">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ice Cream">
+            <div class="item-badge">❄️ <span data-ar="بارد" data-en="Cold" data-ku="سارد">بارد</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="آيس كريم لونا" data-en="Luna Ice Cream" data-ku="ئایس کریمی لونا">آيس كريم لونا</h3>
+              <span class="item-price">3,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="ثلاث نكهات من الآيس كريم مع شوكولاتة ومكسرات" data-en="Three ice cream flavors with chocolate and nuts" data-ku="سێ تامی ئایس کریم لەگەڵ شوکولات و چەرەسەر">ثلاث نكهات من الآيس كريم مع شوكولاتة ومكسرات</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag cold" data-ar="بارد" data-en="Cold" data-ku="سارد">بارد</span>
+                <span class="tag sweet" data-ar="حلو" data-en="Sweet" data-ku="شیرین">حلو</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(15)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Drinks Section -->
+    <section class="menu-section" id="drinks">
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fas fa-glass-whiskey"></i>
+          <h2 data-ar="المشروبات" data-en="Drinks" data-ku="خواردنەوە">المشروبات</h2>
+        </div>
+        <p class="section-description" data-ar="مشروبات منعشة لتروي ظمأك" data-en="Refreshing drinks to quench your thirst" data-ku="خواردنەوەی ئازوڕکرد بۆ کێشکردنی تینووییەکەت">مشروبات منعشة لتروي ظمأك</p>
+      </div>
+      
+      <div class="menu-grid">
+        <!-- Item 16 -->
+        <div class="menu-item" data-category="drinks">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cola">
+            <div class="item-badge">🥤 <span data-ar="غازي" data-en="Soda" data-ku="گازی">غازي</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="بيبسي" data-en="Cola" data-ku="پێپسی">بيبسي</h3>
+              <span class="item-price">1,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="مشروب غازي منعش" data-en="Refreshing carbonated drink" data-ku="خواردنەوەی گازی ئازوڕکرد">مشروب غازي منعش</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag cold" data-ar="بارد" data-en="Cold" data-ku="سارد">بارد</span>
+                <span class="tag soda" data-ar="غازي" data-en="Soda" data-ku="گازی">غازي</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(16)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 17 -->
+        <div class="menu-item" data-category="drinks">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Orange Juice">
+            <div class="item-badge healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="عصير برتقال طازج" data-en="Fresh Orange Juice" data-ku="شیری پرتەقاڵی تازە">عصير برتقال طازج</h3>
+              <span class="item-price">2,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="عصير برتقال طازج 100% بدون سكر مضاف" data-en="100% fresh orange juice with no added sugar" data-ku="شیری پرتەقاڵی تازەی 100% بەبێ شەکر زیادکراو">عصير برتقال طازج 100% بدون سكر مضاف</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</span>
+                <span class="tag fresh" data-ar="طازج" data-en="Fresh" data-ku="تازە">طازج</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(17)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 18 -->
+        <div class="menu-item" data-category="drinks">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lemon Mint">
+            <div class="item-badge">🌟 <span data-ar="الأكثر طلباً" data-en="Popular" data-ku="باوترین">الأكثر طلباً</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="ليمون بالنعناع" data-en="Lemon Mint" data-ku="لیمۆن و پوونە">ليمون بالنعناع</h3>
+              <span class="item-price">2,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="ليمون طازج مع نعناع وشرائح خيار" data-en="Fresh lemon with mint and cucumber slices" data-ku="لیمۆنی تازە لەگەڵ پوونە و پەلەی خێار">ليمون طازج مع نعناع وشرائح خيار</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag healthy" data-ar="صحي" data-en="Healthy" data-ku="تەندروست">صحي</span>
+                <span class="tag refreshing" data-ar="منعش" data-en="Refreshing" data-ku="ئازوڕکرد">منعش</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(18)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Hot Drinks Section -->
+    <section class="menu-section" id="coffee">
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fas fa-coffee"></i>
+          <h2 data-ar="المشروبات الساخنة" data-en="Hot Drinks" data-ku="خواردنەوەی گەرم">المشروبات الساخنة</h2>
+        </div>
+        <p class="section-description" data-ar="مشروبات ساخنة لتدفئة قلبك" data-en="Hot drinks to warm your heart" data-ku="خواردنەوەی گەرم بۆ گەرمکردنی دڵەکەت">مشروبات ساخنة لتدفئة قلبك</p>
+      </div>
+      
+      <div class="menu-grid">
+        <!-- Item 19 -->
+        <div class="menu-item" data-category="coffee">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Turkish Coffee">
+            <div class="item-badge">☕ <span data-ar="عربي" data-en="Arabic" data-ku="عەرەبی">عربي</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="قهوة تركية" data-en="Turkish Coffee" data-ku="قاوەی تورکی">قهوة تركية</h3>
+              <span class="item-price">1,500 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="قهوة تركية أصيلة مع هيل" data-en="Authentic Turkish coffee with cardamom" data-ku="قاوەی تورکی رەسەن لەگەڵ هێڵ">قهوة تركية أصيلة مع هيل</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag hot" data-ar="ساخن" data-en="Hot" data-ku="گەرم">ساخن</span>
+                <span class="tag traditional" data-ar="تقليدي" data-en="Traditional" data-ku="نەریتی">تقليدي</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(19)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 20 -->
+        <div class="menu-item" data-category="coffee">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cappuccino">
+            <div class="item-badge">🌟 <span data-ar="الأكثر طلباً" data-en="Popular" data-ku="باوترین">الأكثر طلباً</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="كابتشينو" data-en="Cappuccino" data-ku="کاپۆچینۆ">كابتشينو</h3>
+              <span class="item-price">3,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="كابتشينو إيطالي مع رغوة حليب" data-en="Italian cappuccino with milk foam" data-ku="کاپۆچینۆی ئیتالی لەگەڵ کەفیری شیر">كابتشينو إيطالي مع رغوة حليب</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag hot" data-ar="ساخن" data-en="Hot" data-ku="گەرم">ساخن</span>
+                <span class="tag milky" data-ar="حليب" data-en="Milky" data-ku="شیر">حليب</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(20)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 21 -->
+        <div class="menu-item" data-category="coffee">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1568649929103-28ffbefaca1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tea">
+            <div class="item-badge">🫖 <span data-ar="شاي" data-en="Tea" data-ku="چای">شاي</span></div>
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h3 data-ar="شاي عربي" data-en="Arabic Tea" data-ku="چای عەرەبی">شاي عربي</h3>
+              <span class="item-price">1,000 <span data-ar="دينار" data-en="IQD" data-ku="دینار">دينار</span></span>
+            </div>
+            <p class="item-description" data-ar="شاي عربي مع نعناع" data-en="Arabic tea with mint" data-ku="چای عەرەبی لەگەڵ پوونە">شاي عربي مع نعناع</p>
+            <div class="item-footer">
+              <div class="item-tags">
+                <span class="tag hot" data-ar="ساخن" data-en="Hot" data-ku="گەرم">ساخن</span>
+                <span class="tag traditional" data-ar="تقليدي" data-en="Traditional" data-ku="نەریتی">تقليدي</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart(21)">
+                <i class="fas fa-plus"></i>
+                <span data-ar="أضف للسلة" data-en="Add to Cart" data-ku="زیادکردن بۆ سەبەتە">أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <div class="footer-logo">
+        <i class="fas fa-utensils"></i>
+        <h3>مطعم لونا</h3>
+      </div>
+      <p class="footer-description" data-ar="نقدم لكم أفضل تجربة طعام تجمع بين الأصالة والجودة" data-en="We offer the best dining experience combining authenticity and quality" data-ku="باشترین ئەزموونی خواردن پێشکەش دەکەین کە ڕەسەنایەتی و چۆنی تێکەڵ دەکات">نقدم لكم أفضل تجربة طعام تجمع بين الأصالة والجودة</p>
+      <div class="social-icons">
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-snapchat"></i></a>
+      </div>
+    </div>
+    
+    <div class="footer-section">
+      <h4 data-ar="معلومات التواصل" data-en="Contact Info" data-ku="زانیاری پەیوەندی">معلومات التواصل</h4>
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span data-ar="أربيل، المنصور، شارع 60" data-en="Erbil, Mansour, Street 60" data-ku="هەولێر، منصور، شەقامی ٦٠">أربيل، المنصور، شارع 60</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>0770 123 4567</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>info@luna.com</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-section">
+      <h4 data-ar="ساعات العمل" data-en="Opening Hours" data-ku="کاتەکانی کردنەوە">ساعات العمل</h4>
+      <div class="hours">
+        <div class="hour-item">
+          <span data-ar="من الأحد إلى الخميس" data-en="Sunday - Thursday" data-ku="یەکشەممە - پێنجشەممە">من الأحد إلى الخميس</span>
+          <span>10:00 ص - 12:00 م</span>
+        </div>
+        <div class="hour-item">
+          <span data-ar="الجمعة والسبت" data-en="Friday - Saturday" data-ku="ھەینی - شەممە">الجمعة والسبت</span>
+          <span>12:00 ظ - 1:00 ص</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>&copy; 2024 مطعم لونا. <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved" data-ku="هەموو مافەکان پارێزراون">جميع الحقوق محفوظة</span></p>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <div class="toast-content">
+    <i class="fas fa-check-circle"></i>
+    <span class="toast-message" id="toastMessage"></span>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
